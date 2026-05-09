@@ -2,6 +2,14 @@
     "chat.tools.terminal.autoApprove": {
         "git add": true,
         "git commit": true,
-        "git config": true
+        "git config": true,
+        "/^python3 -m py_compile world_clock\\.py server\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python3 -m py_compile server\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
     }
 }

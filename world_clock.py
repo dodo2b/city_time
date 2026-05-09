@@ -74,18 +74,26 @@ def get_city_timezone(city_name):
         print(f"Erreur lors de la recherche: {e}")
         return None
 
-# Programme principal
-city = input("Quelle ville ? ").strip()
 
-if not city:
-    print("Veuillez entrer un nom de ville")
-else:
-    tz_name = get_city_timezone(city)
+def get_local_time(city_name):
+    tz_name = get_city_timezone(city_name)
     if tz_name:
         try:
             local_time = datetime.now(ZoneInfo(tz_name))
-            print(f"{city}: {local_time:%Y-%m-%d %H:%M:%S}")
-        except:
-            print(f"Fuseau horaire non reconnu pour {city}")
+            return local_time, tz_name
+        except Exception:
+            return None, None
+    return None, None
+
+
+if __name__ == "__main__":
+    city = input("Quelle ville ? ").strip()
+
+    if not city:
+        print("Veuillez entrer un nom de ville")
     else:
-        print(f"Ville non trouvée: {city}")
+        local_time, tz_name = get_local_time(city)
+        if local_time is not None:
+            print(f"{city}: {local_time:%Y-%m-%d %H:%M:%S}")
+        else:
+            print(f"Fuseau horaire non reconnu pour {city}")
